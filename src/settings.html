@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>熊猫崽崽 · 设置</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="card">
+      <header class="bar" data-tauri-drag-region>
+        <span class="dot"></span>
+        <span class="title">熊猫崽崽 · 设置</span>
+        <button id="close" class="close" type="button" title="关闭" aria-label="关闭">×</button>
+      </header>
+
+      <div class="scroll">
+        <section aria-labelledby="ai-title">
+          <h2 id="ai-title">台词</h2>
+          <p class="note">不填 API Key 就只用内置的 50 句台词，全程不联网。</p>
+
+          <label class="field">
+            <span>API Key</span>
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…（留空则只用内置台词）" />
+          </label>
+
+          <label class="field">
+            <span>接口协议</span>
+            <select id="protocol">
+              <option value="openai">OpenAI 兼容</option>
+              <option value="anthropic">Anthropic 兼容</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>接口地址</span>
+            <input id="endpoint" type="text" spellcheck="false" placeholder="https://" />
+          </label>
+
+          <label class="field">
+            <span>模型</span>
+            <input id="model" type="text" spellcheck="false" />
+          </label>
+
+          <div class="field actions-inline">
+            <span></span>
+            <button id="test" class="ghost" type="button">测试连接</button>
+            <span id="testResult" class="status" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="field column">
+            <span>AI 角色设定</span>
+            <textarea id="persona" spellcheck="false"></textarea>
+          </div>
+        </section>
+
+        <section aria-labelledby="look-title">
+          <h2 id="look-title">形象</h2>
+          <div class="poses">
+            <div class="pose" data-pose="sit">
+              <img class="pose-thumb" alt="" />
+              <div class="pose-name">正面趴着 · 初始</div>
+              <div class="pose-actions">
+                <button class="pose-pick" type="button">换图</button>
+                <button class="pose-reset" type="button">默认</button>
+              </div>
+            </div>
+            <div class="pose" data-pose="lie">
+              <img class="pose-thumb" alt="" />
+              <div class="pose-name">趴窝 · 睡觉</div>
+              <div class="pose-actions">
+                <button class="pose-pick" type="button">换图</button>
+                <button class="pose-reset" type="button">默认</button>
+              </div>
+            </div>
+            <div class="pose" data-pose="belly">
+              <img class="pose-thumb" alt="" />
+              <div class="pose-name">四脚朝天</div>
+              <div class="pose-actions">
+                <button class="pose-pick" type="button">换图</button>
+                <button class="pose-reset" type="button">默认</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">透明底 PNG 最好，正方形、主体居中。换完立刻生效，重启后依然保留。</p>
+        </section>
+
+        <section aria-labelledby="pace-title">
+          <h2 id="pace-title">节奏</h2>
+          <div class="row2">
+            <label class="field">
+              <span>间隔</span>
+              <input id="interval" type="number" min="0.5" max="600" step="0.5" inputmode="decimal" />
+              <span class="unit">分钟</span>
+            </label>
+            <label class="field">
+              <span>尺寸 <b id="scaleLabel">100%</b></span>
+              <input id="scale" type="range" min="50" max="180" step="5" />
+            </label>
+          </div>
+          <p class="note" id="intervalHint">支持小数：0.5 就是 30 秒一句。</p>
+
+          <div class="switches">
+            <label class="check"><input id="quiet" type="checkbox" /><span>00:00–07:00 不打扰</span></label>
+            <label class="check"><input id="autostart" type="checkbox" /><span>开机自动出现</span></label>
+          </div>
+        </section>
+
+        <p id="hint" class="hint" role="status" aria-live="polite"></p>
+        <div class="footer">
+          <span id="version" class="version"></span>
+          <div class="actions">
+            <button id="reset" class="ghost" type="button">恢复默认</button>
+            <button id="save" class="primary" type="button">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="settings.js"></script>
+  </body>
+</html>
