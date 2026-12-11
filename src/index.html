@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>熊猫崽崽</title>
+  <link rel="stylesheet" href="pet.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="bubble" class="hidden">
+      <div class="paper">
+        <svg class="shape" aria-hidden="true">
+          <defs>
+            <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf8" />
+              <stop offset="0.55" stop-color="#fff7ee" />
+              <stop offset="1" stop-color="#ffefe6" />
+            </linearGradient>
+          </defs>
+          <path class="shape-path" />
+        </svg>
+        <span class="heart">♥</span>
+        <p class="line"></p>
+      </div>
+    </div>
+
+    <div id="menu" class="hidden">
+      <button data-act="bubble">现在冒一句</button>
+      <button data-act="pose">换个姿势</button>
+      <button data-act="settings">设置</button>
+      <button data-act="toggle"><span id="toggleLabel">暂停</span></button>
+      <button data-act="quit" class="danger">退出</button>
+    </div>
+
+    <div id="pet">
+      <div class="zzz"><span>z</span><span>z</span><span>z</span></div>
+      <img id="panda" src="assets/panda-sit.png" alt="熊猫崽崽" draggable="false" />
+      <div class="ground"></div>
+    </div>
+  </div>
+  <script src="lines.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>

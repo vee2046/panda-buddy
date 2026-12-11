@@ -1,0 +1,271 @@
+:root {
+  --s: 1;
+  --ink: #3d2f28;
+  --choco: #4a3b33;
+  --blush: #ffb3ba;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  cursor: default;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 熊猫 ---------- */
+
+#pet {
+  position: absolute;
+  right: calc(4px * var(--s));
+  bottom: calc(2px * var(--s));
+  width: calc(246px * var(--s));
+  height: calc(252px * var(--s));
+  cursor: grab;
+  z-index: 2;
+}
+
+#pet.dragging {
+  cursor: grabbing;
+}
+
+#panda {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 calc(8px * var(--s)) calc(13px * var(--s)) rgba(72, 48, 34, 0.22));
+  animation: breathe 4.6s ease-in-out infinite;
+  transform-origin: bottom center;
+  transition: opacity 0.16s ease;
+}
+
+#panda.fading {
+  opacity: 0;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015) translateY(calc(-1px * var(--s))); }
+}
+
+.ground {
+  position: absolute;
+  left: 16%;
+  right: 10%;
+  bottom: calc(3px * var(--s));
+  height: calc(10px * var(--s));
+  background: radial-gradient(ellipse at center, rgba(88, 62, 46, 0.18), rgba(88, 62, 46, 0) 70%);
+  filter: blur(2px);
+  z-index: -1;
+}
+
+.zzz {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pose-top, 60px) - 14px * var(--s));
+  display: none;
+  pointer-events: none;
+}
+
+.zzz span {
+  display: block;
+  font-weight: 700;
+  color: rgba(94, 74, 62, 0.6);
+  font-size: calc(12px * var(--s));
+  line-height: 1;
+  animation: floatz 3.4s ease-in-out infinite;
+}
+
+.zzz span:nth-child(2) {
+  margin-left: calc(9px * var(--s));
+  animation-delay: 0.7s;
+  font-size: calc(15px * var(--s));
+}
+
+.zzz span:nth-child(3) {
+  margin-left: calc(19px * var(--s));
+  animation-delay: 1.4s;
+  font-size: calc(18px * var(--s));
+}
+
+#pet.sleeping .zzz {
+  display: block;
+}
+
+@keyframes floatz {
+  0% { opacity: 0; transform: translateY(0) rotate(-4deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(calc(-15px * var(--s))) rotate(6deg); }
+}
+
+/* ---------- 气泡 ---------- */
+
+#bubble {
+  position: absolute;
+  right: calc(4px * var(--s));
+  bottom: calc(218px * var(--s));
+  z-index: 3;
+  transform-origin: bottom right;
+}
+
+#bubble.hidden {
+  display: none;
+}
+
+#bubble.pop {
+  animation: pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.84) translateY(6px); }
+  60% { opacity: 1; transform: scale(1.02) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.paper {
+  position: relative;
+  padding: calc(14px * var(--s)) calc(17px * var(--s)) calc(26px * var(--s));
+  transform: rotate(-1deg);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+#bubble:hover .paper {
+  transform: rotate(-1deg) translateY(calc(-2px * var(--s)));
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 calc(8px * var(--s)) calc(14px * var(--s)) rgba(88, 62, 46, 0.2));
+}
+
+.shape-path {
+  fill: url(#paperGrad);
+  stroke: var(--choco);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line {
+  position: relative;
+  font-size: max(11px, calc(15.5px * var(--s)));
+  line-height: 1.62;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+  font-weight: 500;
+  max-width: calc(292px * var(--s));
+  min-width: 120px;
+  white-space: pre-wrap;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  position: absolute;
+  z-index: 2;
+  top: calc(-9px * var(--s));
+  left: calc(14px * var(--s));
+  width: calc(20px * var(--s));
+  height: calc(20px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(9.5px * var(--s));
+  color: #fff;
+  background: linear-gradient(180deg, #ffc2c7, #ff9aa5);
+  border: calc(2px * var(--s)) solid var(--choco);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  box-shadow: 0 calc(3px * var(--s)) calc(6px * var(--s)) rgba(88, 62, 46, 0.16);
+}
+
+/* ---------- 右键菜单 ---------- */
+
+#menu {
+  position: absolute;
+  /* 右边缘和熊猫右边缘对齐，视觉上像挂在它身上 */
+  right: calc(42px * var(--s));
+  bottom: calc(232px * var(--s));
+  z-index: 6;
+  width: calc(168px * var(--s));
+  padding: calc(6px * var(--s));
+  transform-origin: bottom right;
+  animation: menuIn 0.14s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--s));
+  background: #fffdf8;
+  border: calc(2px * var(--s)) solid var(--choco);
+  border-radius: calc(12px * var(--s));
+  box-shadow: 0 calc(10px * var(--s)) calc(22px * var(--s)) rgba(70, 48, 34, 0.22);
+}
+
+#menu.hidden {
+  display: none;
+}
+
+#menu button {
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: max(11px, calc(13px * var(--s)));
+  color: var(--ink);
+  padding: calc(7px * var(--s)) calc(10px * var(--s));
+  border-radius: calc(8px * var(--s));
+}
+
+#menu button:hover {
+  background: #ffefe4;
+}
+
+#menu button.danger {
+  color: #b4483f;
+}
+#menu button:focus-visible {
+  outline: calc(2px * var(--s)) solid #f0b9a4;
+  outline-offset: calc(-1px * var(--s));
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(calc(4px * var(--s)));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #panda,
+  .zzz span,
+  #bubble.pop {
+    animation: none !important;
+  }
+}

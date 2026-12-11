@@ -1,0 +1,16 @@
+{
+  "identifier": "default",
+  "description": "Panda Buddy desktop capability",
+  "windows": [
+    "pet",
+    "settings"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "core:app:default",
+    "dialog:default",
+    "core:window:allow-start-dragging"
+  ]
+}
